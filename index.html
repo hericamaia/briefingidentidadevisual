@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Briefing de identidade visual</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff8ed;--field:#ffffff;--line:#93accf;--q:#3b220d;--a:#000000;--serif:'Times New Roman',Times,serif;--sans:'Hanken Grotesk',system-ui,sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--q);font:17px/1.55 var(--sans)}
+.wrap{max-width:1040px;margin:0 auto;padding:32px 20px 80px;display:grid;grid-template-columns:230px 1fr;gap:56px}
+nav{position:sticky;top:32px;align-self:start}
+nav b{font:400 24px/1.1 var(--serif);display:block;margin-bottom:22px}
+nav ol{list-style:none;margin:0;padding:0;border-left:2px solid var(--line)}
+nav li button{all:unset;display:block;cursor:default;padding:7px 0 7px 16px;margin-left:-2px;border-left:2px solid transparent;font-size:15px;opacity:.55}
+nav li.on button{opacity:1;font-weight:600;border-left-color:var(--q)}
+nav li.ok button{opacity:.85;cursor:pointer}
+nav li.ok button:hover{text-decoration:underline}
+.top{display:none}
+h1,h2{font-family:var(--serif);font-weight:400;margin:0;line-height:1.05}
+h1{font-size:clamp(44px,7vw,72px);margin-bottom:16px}
+h2{font-size:clamp(32px,4.5vw,44px);margin-bottom:8px}
+.lead{font-size:19px;max-width:56ch;margin:0 0 30px}
+h3{font:400 28px/1.15 var(--serif);margin:38px 0 4px}
+.note{margin:0 0 18px;font-style:italic;opacity:.85}
+.sub{border-left:3px solid var(--line);padding-left:20px;margin-left:2px}
+.q{margin:0 0 24px;animation:in .25s ease}
+.q[hidden],.sec[hidden]{display:none}
+@keyframes in{from{opacity:0;transform:translateY(-4px)}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.q{animation:none}html{scroll-behavior:auto}}
+label.l,.l{display:block;font-weight:600;margin-bottom:4px;color:var(--q)}
+.l i{font-style:normal;color:var(--q);margin-left:3px}
+.h{font-size:14.5px;margin:0 0 8px;opacity:.8}
+input[type=text],input[type=email],input[type=tel],input[type=date],select,textarea{width:100%;background:var(--field);color:var(--a);border:1.5px solid var(--line);border-radius:6px;padding:12px 14px;font:inherit}
+textarea{min-height:112px;resize:vertical}
+input::placeholder,textarea::placeholder{color:#6b5b4c}
+:focus-visible{outline:2px solid var(--q);outline-offset:2px}
+.opts{display:grid;gap:8px}
+.opt{display:flex;gap:12px;align-items:flex-start;background:var(--field);color:var(--a);border:1.5px solid var(--line);border-radius:6px;padding:11px 14px;cursor:pointer}
+.opt:has(input:checked){border-color:var(--q);box-shadow:inset 0 0 0 1px var(--q)}
+.opt:has(input:disabled){opacity:.5;cursor:not-allowed}
+.opt input{accent-color:var(--q);margin-top:5px;width:17px;height:17px;flex:none}
+.opt small{display:block;opacity:.7}
+.cols{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+.file{background:var(--field);border:1.5px dashed var(--line);border-radius:6px;padding:16px;color:var(--a)}
+.file ul{list-style:none;margin:10px 0 0;padding:0}
+.file li{display:flex;justify-content:space-between;gap:10px;font-size:15px;padding:4px 0}
+.file li button{all:unset;cursor:pointer;text-decoration:underline;color:var(--q)}
+.err{color:#8a1c12;font-size:14.5px;margin:6px 0 0;font-weight:500}
+.btn{font:600 16px var(--sans);border-radius:6px;padding:13px 26px;border:1.5px solid var(--q);cursor:pointer;background:var(--q);color:var(--bg)}
+.btn.s{background:transparent;color:var(--q);border-color:var(--line)}
+.btn:disabled{opacity:.6;cursor:wait}
+.bar{display:flex;justify-content:space-between;gap:12px;margin-top:36px;padding-top:22px;border-top:1.5px solid var(--line)}
+.rv{background:var(--field);border:1.5px solid var(--line);border-radius:6px;padding:6px 20px;margin-bottom:16px;color:var(--a)}
+.rv h4{font:400 24px var(--serif);margin:14px 0 4px;color:var(--q);display:flex;justify-content:space-between;align-items:baseline}
+.rv h4 button{all:unset;cursor:pointer;font:500 14px var(--sans);text-decoration:underline}
+.rv p{margin:0;padding:8px 0;border-top:1px solid #e6edf5;font-size:15.5px;white-space:pre-wrap;overflow-wrap:anywhere}
+.rv p span{display:block;color:var(--q);font-weight:600;font-size:14px}
+.msg{padding:14px 16px;border:1.5px solid var(--line);background:var(--field);border-radius:6px;margin-top:16px;color:var(--a)}
+.panel[hidden]{display:none}
+#pa{display:none}
+@media(max-width:820px){
+.wrap{grid-template-columns:1fr;gap:0;padding-top:16px}
+nav{display:none}
+.top{display:block;position:sticky;top:0;background:var(--bg);padding:10px 0;margin-bottom:18px;z-index:5;font-size:14.5px;font-weight:600}
+.top div{height:5px;background:#fff;border:1px solid var(--line);border-radius:4px;margin-top:6px}
+.top div i{display:block;height:100%;background:var(--q);border-radius:3px;transition:width .3s}
+}
+@media print{body>*{display:none!important}body>#pa{display:block!important;color:#000;background:#fff}#pa p{margin:4px 0}}
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+<div class="wrap">
+<nav aria-label="Etapas"><b>Briefing de identidade visual</b><ol id="rail"></ol></nav>
+<main>
+<div class="top" id="top"></div>
+<form id="f" novalidate></form>
+</main>
+</div>
+<div id="pa"></div>
+
+<script>
+/* ====== CONFIGURAÇÃO ======
+   1) Troque pelo SEU e-mail. Na primeira vez que alguém enviar, o FormSubmit manda um e-mail
+      de ativação para este endereço: clique no link e pronto.
+   2) A página precisa estar hospedada (não funciona abrindo o arquivo direto no computador). */
+const EMAIL_DESTINO = "hericamaiade.araujo@gmail.com";
+const LIMITE_ANEXOS_MB = 20;
+const STORE = "briefing_identidade_v1";
+
+/* ====== PERGUNTAS ====== */
+const has=(v,x)=>Array.isArray(v)&&v.includes(x);
+const SN=["Sim","Não"], NS=["Não","Sim"];
+const notNone=a=>(a.q50||[]).length>0&&!has(a.q50,"Nenhum");
+const Q=(n,label,type,o={})=>({id:"q"+String(n).padStart(2,"0"),n,label,type,...o});
+const STEPS=[
+{t:"Vamos começar pelo básico",i:"Quem está por trás da marca e que tipo de trabalho você procura? Essas informações ajudam a organizar o atendimento e a dimensionar o projeto.",secs:[
+ {t:"Seus dados e contato",d:"Estas respostas ajudam a compreender o escopo. Tudo será enviado automaticamente ao final.",qs:[
+  Q(1,"Nome completo","text",{r:1,p:"Como prefere ser chamado(a)?"}),
+  Q(2,"Nome da empresa","text",{p:"Opcional"}),
+  Q(3,"Cargo / função","text",{s:a=>!!(a.q02&&a.q02.trim())}),
+  Q(4,"E-mail","email",{r:1,p:"voce@exemplo.com"}),
+  Q(5,"WhatsApp","tel",{r:1,p:"(00) 00000-0000"}),
+  Q(6,"Instagram","text",{p:"@perfil"}),
+  Q(7,"Site","url",{p:"https://"}),
+  Q(8,"Cidade / Estado","text",{r:1,p:"Cidade, UF"})]},
+ {t:"Serviço e escopo desejado",d:"Marque todos os serviços que podem fazer parte deste projeto.",qs:[
+  Q(9,"Qual serviço de identidade visual você deseja contratar?","multi",{r:1,o:["Criação de identidade visual","Redesign de identidade visual","Criação de logotipo","Redesign de logotipo","Criação de símbolo","Manual de identidade visual","Identidade visual para marca pessoal","Identidade visual para empresa","Identidade visual para produto / projeto","Outro"]}),
+  Q(10,"Qual outro serviço você tem em mente?","text",{s:a=>has(a.q09,"Outro")})]}]},
+{t:"A marca e seu contexto",i:"Antes de decidir como a marca deve parecer, precisamos entender o que ela é, por que este projeto está acontecendo e para quem a marca precisa fazer sentido.",secs:[
+ {t:"Sobre a marca",qs:[
+  Q(11,"Nome da marca","text",{r:1,p:"Nome atual ou nome provisório."}),
+  Q(12,"Existe algum significado ou história por trás do nome?","long",{p:"Conte a origem do nome e os significados que vale preservar."}),
+  Q(13,"O que a marca oferece? Quais são seus principais produtos ou serviços?","long",{r:1,p:"Descreva a oferta principal e o que o cliente encontra nela."}),
+  Q(14,"A marca já existe?","single",{r:1,o:["Sim, já existe","Não, é um projeto novo"]}),
+  Q(15,"Este projeto é uma criação do zero ou uma reformulação de identidade já existente?","single",{r:1,o:["Criação","Reformulação (redesign)"]}),
+  Q(16,"O que você deseja preservar e o que deseja transformar na identidade atual?","long",{r:1,p:"Separe o que já funciona, o que perdeu sentido e o que precisa evoluir.",s:a=>a.q15==="Reformulação (redesign)"}),
+  Q(17,"Existe alguma situação específica que motivou você a procurar esse serviço agora?","long",{r:1,p:"Ex.: novo momento da marca, expansão, reposicionamento, mudança de público ou lançamento."})]},
+ {t:"Objetivos e necessidades",qs:[
+  Q(18,"Qual é o principal objetivo deste projeto?","long",{r:1}),
+  Q(19,"Que necessidade ou problema você espera resolver com este projeto?","long",{r:1}),
+  Q(20,"Se este projeto pudesse alcançar apenas um resultado, qual seria o mais importante para você?","long",{r:1,p:"Priorize um resultado, em vez de listar todos os benefícios desejados."})]},
+ {t:"Público",d:"Não é preciso construir uma persona. Uma descrição simples já ajuda bastante.",qs:[
+  Q(21,"Quem é o público principal da marca?","long",{r:1}),
+  Q(22,"Existe público secundário?","single",{r:1,o:NS}),
+  Q(23,"Qual é o público secundário e como ele se relaciona com a marca?","long",{r:1,s:a=>a.q22==="Sim"}),
+  Q(24,"Existe alguma característica desse público que seja importante considerar no desenvolvimento da identidade?","long",{r:1,p:"Considere faixa etária, hábitos, contexto cultural etc."})]}]},
+{t:"Estratégia e posicionamento",i:"Esta etapa traduz a visão do negócio em critérios de design: o que torna a marca relevante, que percepção deve construir e quais limites precisam ser respeitados.",secs:[
+ {t:"Diferenciação e percepção",qs:[
+  Q(25,"O que diferencia a sua marca das demais?","long",{r:1}),
+  Q(26,"Quais são os principais valores da marca?","long",{r:1}),
+  Q(27,"Como você gostaria que a marca fosse percebida pelo seu público?","long",{r:1}),
+  Q(28,"Quais características você gostaria que a marca transmitisse?","multi",{r:1,max:3,cols:1,h:"Selecione até 3 características e priorize as que realmente ajudam a orientar decisões visuais.",o:["Elegante","Sofisticado","Moderno","Criativo","Minimalista","Acolhedor","Confiável","Profissional","Artesanal","Delicado","Forte","Ousado","Divertido","Jovem","Tradicional","Premium","Inovador","Outro"]}),
+  Q(29,"Qual outra característica você gostaria de transmitir?","text",{s:a=>has(a.q28,"Outro")}),
+  Q(30,"O que a marca nunca deve transmitir?","long",{r:1})]},
+ {t:"Informações obrigatórias",qs:[
+  Q(31,"Existem informações que precisam obrigatoriamente constar nas aplicações da marca?","long",{p:"Ex.: razão social, slogan, dados de contato, endereço, registro ou avisos legais."}),
+  Q(32,"Quem será responsável por fornecer e revisar essas informações?","single",{r:1,o:["Eu mesmo(a)","Outra pessoa da equipe","Ainda a definir"]})]}]},
+{t:"Direção visual e referências",i:"As referências ajudam a identificar preferências, mas não substituem a estratégia. Explique o que funciona em cada exemplo e o que deve ser evitado.",secs:[
+ {t:"Linguagem visual",qs:[
+  Q(33,"Existem cores que você gostaria de utilizar?","long",{p:"Se souber, explique a associação ou o motivo da preferência."}),
+  Q(34,"Existem cores que devem ser evitadas?","long"),
+  Q(35,"Existem elementos, símbolos ou conceitos que precisam aparecer?","long"),
+  Q(36,"Existem elementos que não devem aparecer?","long"),
+  Q(37,"Existe alguma estética ou estilo que você deseja explorar?","long")]},
+ {t:"Referências",qs:[
+  Q(38,"Você possui referências visuais?","single",{r:1,o:SN}),
+  Q(39,"Links de referência","long",{p:"Cole os links das referências.",s:a=>a.q38==="Sim"}),
+  Q(40,"Imagens de referência (opcional)","file",{h:"Tipos recomendados: JPG, PNG ou PDF.",acc:".jpg,.jpeg,.png,.pdf",s:a=>a.q38==="Sim"}),
+  Q(41,"O que você gosta especificamente nessas referências?","long",{p:"Identifique elementos concretos: tipografia, composição, cores, ritmo, tom, símbolo ou sensação.",s:a=>a.q38==="Sim"}),
+  Q(42,"Existe alguma referência que representa especialmente o caminho que você imagina para a marca?","long",{p:"Indique a referência e explique o que ela comunica que seria relevante para sua marca.",s:a=>a.q38==="Sim"})]},
+ {t:"Concorrência e diferenciação",qs:[
+  Q(43,"Existem marcas, projetos ou profissionais concorrentes que devemos considerar?","single",{r:1,o:NS}),
+  Q(44,"Quais marcas, projetos ou profissionais devemos observar?","long",{r:1,p:"Inclua nomes ou links, se possível.",s:a=>a.q43==="Sim"}),
+  Q(45,"Existe alguma característica visual comum nesse segmento que você gostaria de evitar?","long",{p:"Ex.: paletas recorrentes, símbolos previsíveis, estilos muito semelhantes."}),
+  Q(46,"Existe algo que você gostaria que diferenciasse seu projeto dentro desse cenário?","long",{p:"Pense em como a marca pode ser reconhecível sem perder relevância para seu público."})]}]},
+{t:"Entregáveis, materiais e aplicações",i:"Transformamos as necessidades em escopo concreto: o que precisa ser criado, quais materiais já existem e onde a identidade deverá funcionar desde o início.",secs:[
+ {t:"Entregáveis",qs:[
+  Q(47,"Quais itens você deseja receber?","multi",{r:1,cols:1,o:["Logotipo principal","Variações do logotipo","Símbolo","Paleta de cores","Tipografia","Elementos gráficos","Padrões / texturas","Diretrizes de uso","Manual de identidade visual","Aplicações da identidade","Kit para redes sociais","Arquivos para impressão","Arquivos digitais","Outro"]}),
+  Q(48,"Qual outro entregável você precisa?","text",{s:a=>has(a.q47,"Outro")}),
+  Q(49,"Existe algum entregável específico que você precisa e não apareceu acima?","long",{p:"Descreva o material e, se souber, o formato ou a finalidade."})]},
+ {t:"Materiais disponíveis",d:"Selecione o que já pode ser disponibilizado.",qs:[
+  Q(50,"Quais materiais você já possui e pretende fornecer para o projeto?","multi",{cols:1,o:["Logotipo atual","Identidade visual atual","Manual de marca","Textos institucionais","Fotografias","Ilustrações","Ícones","Arquivos editáveis","Fontes tipográficas","Nenhum","Outro"]}),
+  Q(51,"Quais outros materiais você pretende fornecer?","text",{s:a=>has(a.q50,"Outro")}),
+  Q(52,"Anexe os materiais que já possui (opcional)","file",{h:"Envie apenas arquivos que possa compartilhar e utilizar no projeto.",acc:".pdf,.ai,.eps,.svg,.png,.jpg,.jpeg,.zip,.otf,.ttf,.docx",s:notNone}),
+  Q(53,"Links de pastas compartilhadas","long",{p:"Google Drive, Dropbox, WeTransfer etc.",s:notNone}),
+  Q(54,"Existe algum material que ainda está pendente?","single",{r:1,o:NS,s:notNone}),
+  Q(55,"Qual material está pendente e quando você prevê enviá-lo?","long",{r:1,p:"Liste cada material e uma previsão de envio.",s:a=>notNone(a)&&a.q54==="Sim"})]},
+ {t:"Aplicações prioritárias",qs:[
+  Q(56,"Onde a identidade será utilizada inicialmente?","multi",{r:1,cols:1,h:"Marque todas as aplicações previstas para a primeira fase.",o:["Instagram","Site","Cartão de visita","Papelaria","Embalagem","Fachada","Uniforme","Produtos","Materiais impressos","Apresentações","Documentos","Assinatura de e-mail","Outro"]}),
+  Q(57,"Qual outra aplicação deve ser considerada?","text",{s:a=>has(a.q56,"Outro")}),
+  Q(58,"Dentre essas aplicações, quais são prioritárias para o lançamento da marca?","long",{r:1,p:"Indique as aplicações essenciais e, se possível, a ordem de prioridade."})]}]},
+{t:"Prazos, aprovação e fechamento",i:"O alinhamento sobre datas, responsáveis e comunicação evita retrabalho e permite definir um processo de aprovação compatível com o projeto.",secs:[
+ {t:"Cronograma",qs:[
+  Q(59,"Qual é a data desejada para finalização?","date",{r:1}),
+  Q(60,"Existe lançamento, evento ou campanha relacionado a essa data?","long",{p:"Informe a data e o contexto, se houver."}),
+  Q(61,"Existe alguma etapa externa que possa afetar o prazo?","multi",{o:["Envio de textos","Envio de imagens","Revisão e aprovação","Fornecedor de materiais impressos","Data de lançamento","Outro"]}),
+  Q(62,"Qual outra etapa externa pode afetar o prazo?","text",{s:a=>has(a.q61,"Outro")})]},
+ {t:"Comunicação e aprovação",qs:[
+  Q(63,"Quem será responsável pela aprovação final do projeto?","text",{r:1,p:"Nome e função."}),
+  Q(64,"Além de você, outras pessoas participarão da aprovação?","single",{r:1,o:NS}),
+  Q(65,"Quem participará da aprovação e qual será o papel de cada pessoa?","long",{r:1,s:a=>a.q64==="Sim"})]},
+ {t:"Observações finais",qs:[
+  Q(66,"Existe alguma informação importante sobre o projeto que ainda não foi mencionada?","long",{p:"Inclua contexto, restrições ou informações relevantes."}),
+  Q(67,"Há alguma preocupação, expectativa ou necessidade específica que você gostaria que eu soubesse antes de iniciar o projeto?","long",{p:"Compartilhe qualquer ponto que ajude a alinhar o processo."}),
+  Q(68,"Há uma faixa de investimento prevista? (opcional)","text",{p:"Ajuda a adequar o escopo e os entregáveis."}),
+  Q(69,"Existe alguma informação importante que você gostaria de acrescentar?","long",{p:"Campo opcional"})]}]}
+];
+const ALLQ=STEPS.flatMap(s=>s.secs.flatMap(c=>c.qs));
+
+/* ====== ESTADO ====== */
+let A={}, FILES={}, cur=0, maxStep=0, done=null, doneMode=false;
+try{const s=JSON.parse(localStorage.getItem(STORE)||"null");if(s){A=s.A||{};cur=s.cur||0;maxStep=s.maxStep||0}}catch(e){}
+const save=()=>{try{localStorage.setItem(STORE,JSON.stringify({A,cur,maxStep}))}catch(e){}};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const secOn=c=>!c.show||c.show(A);
+const qOn=(q,c)=>secOn(c)&&(!q.s||q.s(A));
+const empty=(q)=>q.type==="file"?!(FILES[q.id]||[]).length:Array.isArray(A[q.id])?!A[q.id].length:!String(A[q.id]||"").trim();
+const val=q=>q.type==="file"?((FILES[q.id]||[]).length||!doneMode?(FILES[q.id]||[]).map(f=>f.name):(A["_fn_"+q.id]||[])).join(", "):Array.isArray(A[q.id])?A[q.id].join(", "):String(A[q.id]||"").trim();
+
+/* ====== RENDER ====== */
+const F=$("#f");
+function field(q){
+  const id=q.id,ph=q.p?` placeholder="${esc(q.p)}"`:"";
+  if(q.type==="long")return`<textarea id="${id}" name="${id}"${ph}></textarea>`;
+  if(q.type==="select")return`<select id="${id}" name="${id}"><option value="">Selecione</option>${q.o.map(o=>`<option>${esc(o)}</option>`).join("")}</select>`;
+  if(q.type==="single"||q.type==="multi"){
+    const t=q.type==="single"?"radio":"checkbox";
+    return`<div class="opts${q.cols?" cols":""}" role="group" aria-labelledby="l-${id}">${q.o.map(o=>{const[v,d]=Array.isArray(o)?o:[o];return`<label class="opt"><input type="${t}" name="${id}" value="${esc(v)}"><span>${esc(v)}${d?`<small>${esc(d)}</small>`:""}</span></label>`}).join("")}</div>`}
+  if(q.type==="file")return`<div class="file"><input type="file" id="${id}" multiple accept="${q.acc}"><ul id="fl-${id}"></ul><div class="h" style="margin:8px 0 0">Aceitos: ${q.acc.replaceAll(",",", ")}</div></div>`;
+  const t=q.type==="url"?"text":q.type;
+  return`<input type="${t}" id="${id}" name="${id}"${ph}${q.type==="url"?' inputmode="url"':""}${q.type==="tel"?' inputmode="tel" autocomplete="tel"':""}${q.type==="email"?' autocomplete="email"':""}>`;
+}
+F.innerHTML=STEPS.map((s,i)=>`<section class="panel" data-s="${i}" hidden>
+ ${i===0?`<h1>Vamos entender o projeto por <em>inteiro.</em></h1><p class="lead">Este briefing foi criado para organizar tudo o que preciso saber para construir ou reformular a identidade visual da sua marca com consistência e propósito.</p>`:`<h2>${esc(s.t)}</h2><p class="lead">${esc(s.i)}</p>`}
+ ${i===0?`<h2>${esc(s.t)}</h2><p class="lead">${esc(s.i)}</p>`:""}
+ ${s.secs.map((c,k)=>`<div class="sec${c.sub?" sub":""}" data-c="${i}-${k}"><h3>${esc(c.t)}</h3>${c.d?`<p class="note">${esc(c.d)}</p>`:""}
+  ${c.qs.map(q=>`<div class="q" data-q="${q.id}"><${q.type==="single"||q.type==="multi"?"div":"label"} class="l" id="l-${q.id}" ${q.type==="single"||q.type==="multi"?"":`for="${q.id}"`}>${esc(q.label)}${q.r?"<i aria-hidden='true'>*</i>":""}</${q.type==="single"||q.type==="multi"?"div":"label"}>${q.h?`<p class="h">${esc(q.h)}</p>`:""}${field(q)}<p class="err" hidden role="alert"></p></div>`).join("")}</div>`).join("")}
+ <div class="bar">${i>0?`<button type="button" class="btn s" data-back>Voltar</button>`:"<span></span>"}<button type="button" class="btn" data-next>${i<STEPS.length-1?"Continuar":"Revisar respostas"}</button></div></section>`).join("")
+ +`<section class="panel" data-s="${STEPS.length}" hidden><h2>Revise e envie</h2><p class="lead">Confira suas respostas. Se algo estiver errado, volte à etapa e corrija antes de enviar.</p><div id="rv"></div><div id="sm"></div><div class="bar"><button type="button" class="btn s" data-back>Voltar</button><button type="button" class="btn" id="send">Enviar briefing</button></div></section>
+ <section class="panel" data-s="done" hidden><h2>Briefing enviado</h2><p class="lead">Obrigado! Recebemos todas as suas respostas e anexos e entraremos em contato em breve.</p><p id="srv" class="note"></p><div style="display:flex;gap:12px;flex-wrap:wrap"><button type="button" class="btn s" id="dl">Baixar PDF</button><button type="button" class="btn s" id="pr">Imprimir / salvar em PDF</button><button type="button" class="btn" id="nw">Iniciar novo briefing</button></div></section>`;
+
+/* restaura valores */
+ALLQ.forEach(q=>{const v=A[q.id];if(v==null||q.type==="file")return;
+  F.querySelectorAll(`[name="${q.id}"]`).forEach(el=>{if(el.type==="radio")el.checked=el.value===v;else if(el.type==="checkbox")el.checked=has(v,el.value);else el.value=v})});
+
+const names=[...STEPS.map(s=>s.t),"Revisar e enviar"];
+function refresh(){
+  STEPS.forEach((s,i)=>s.secs.forEach((c,k)=>{
+    const on=secOn(c),el=F.querySelector(`[data-c="${i}-${k}"]`);el.hidden=!on;
+    c.qs.forEach(q=>{const e=F.querySelector(`[data-q="${q.id}"]`);e.hidden=!qOn(q,c)});
+  }));
+  ALLQ.filter(q=>q.max).forEach(q=>{const n=(A[q.id]||[]).length;F.querySelectorAll(`[name="${q.id}"]`).forEach(el=>el.disabled=!el.checked&&n>=q.max)});
+  FILES&&ALLQ.filter(q=>q.type==="file").forEach(q=>{A["_fn_"+q.id]=(FILES[q.id]||[]).map(f=>f.name);$("#fl-"+q.id).innerHTML=(FILES[q.id]||[]).map((f,i)=>`<li><span>${esc(f.name)} (${(f.size/1048576).toFixed(1)} MB)</span><button type="button" data-rm="${q.id}:${i}">remover</button></li>`).join("")});
+}
+function show(n){
+  cur=n;maxStep=Math.max(maxStep,n);
+  F.querySelectorAll(".panel").forEach(p=>p.hidden=p.dataset.s!=String(n));
+  const last=n===STEPS.length;
+  $("#rail").innerHTML=names.map((t,i)=>`<li class="${i===n?"on":i<=maxStep?"ok":""}"><button type="button" ${i<=maxStep&&i!==n?`data-go="${i}"`:""} ${i===n?'aria-current="step"':""}>${i+1}. ${esc(t)}</button></li>`).join("");
+  $("#top").innerHTML=`Etapa ${n+1} de ${names.length}: ${esc(names[n])}<div><i style="width:${(n+1)/names.length*100}%"></i></div>`;
+  if(last)buildReview();
+  refresh();save();window.scrollTo({top:0});
+}
+
+/* ====== VALIDAÇÃO ====== */
+function validate(i){
+  let first=null;
+  STEPS[i].secs.forEach(c=>c.qs.forEach(q=>{
+    const box=F.querySelector(`[data-q="${q.id}"]`),er=box.querySelector(".err");let m="";
+    if(qOn(q,c)){
+      if(q.r&&empty(q))m=q.type==="single"||q.type==="multi"||q.type==="select"?"Escolha uma opção.":"Preencha este campo.";
+      else if(q.type==="email"&&!empty(q)&&!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(A[q.id]))m="Digite um e-mail válido, como voce@exemplo.com.";
+      else if(q.type==="tel"&&!empty(q)&&String(A[q.id]).replace(/\D/g,"").length<10)m="Digite o número com DDD.";
+    }
+    er.textContent=m;er.hidden=!m;if(m&&!first)first=box;
+  }));
+  if(first){first.scrollIntoView({block:"center"});const f=first.querySelector("input,select,textarea");f&&f.focus({preventScroll:true})}
+  return !first;
+}
+
+/* ====== RESUMO ====== */
+function collect(){return STEPS.map((s,i)=>({t:s.t,items:s.secs.filter(secOn).flatMap(c=>c.qs.filter(q=>qOn(q,c)).map(q=>({q,v:val(q)})))}))}
+function buildReview(){
+  $("#rv").innerHTML=collect().map((g,i)=>`<div class="rv"><h4>${esc(g.t)}<button type="button" data-go="${i}">editar</button></h4>${g.items.map(x=>`<p><span>${esc(x.q.label)}</span>${esc(x.v||"—")}</p>`).join("")}</div>`).join("");
+}
+function asText(){return collect().map(g=>`== ${g.t.toUpperCase()} ==\n`+g.items.map(x=>`${x.q.n}. ${x.q.label}\n   ${x.v||"(não respondido)"}`).join("\n")).join("\n\n")}
+
+
+/* ====== PDF ====== */
+function makePDF(){
+  const d=new window.jspdf.jsPDF({unit:"mm",format:"a4"}),M=18,W=210,mw=W-2*M;let y=M;
+  const line=(txt,size,bold,color,lh)=>{d.setFont("times",bold?"bold":"normal");d.setFontSize(size);d.setTextColor(...color);
+    d.splitTextToSize(String(txt),mw).forEach(l=>{if(y+lh>285){d.addPage();y=M}d.text(l,M,y);y+=lh})};
+  line("Briefing de identidade visual",22,1,[59,34,13],9);
+  line("Enviado em "+new Date().toLocaleString("pt-BR"),10,0,[0,0,0],6);y+=4;
+  collect().forEach(g=>{
+    if(y>260){d.addPage();y=M}
+    line(g.t,15,1,[59,34,13],7);d.setDrawColor(147,172,207);d.line(M,y-3,W-M,y-3);y+=2;
+    g.items.forEach(x=>{if(y>270){d.addPage();y=M}
+      line(x.q.label,10,1,[59,34,13],5);line(x.v||"-",11,0,[0,0,0],5.2);y+=3});
+    y+=3});
+  return d;
+}
+
+/* ====== EVENTOS ====== */
+F.addEventListener("input",e=>{
+  const el=e.target,id=el.name||el.id;if(!id||el.type==="file"||el.type==="checkbox"||el.type==="radio")return;
+  if(el.type==="tel"){let d=el.value.replace(/\D/g,"").slice(0,11);el.value=d.length>6?`(${d.slice(0,2)}) ${d.slice(2,d.length>10?7:6)}-${d.slice(d.length>10?7:6)}`:d.length>2?`(${d.slice(0,2)}) ${d.slice(2)}`:d}
+  A[id]=el.value;refresh();save();
+});
+F.addEventListener("focusout",e=>{const el=e.target;if(el.id==="q07"&&el.value.trim()&&!/^https?:\/\//i.test(el.value.trim())){el.value="https://"+el.value.trim();A.q07=el.value;save()}});
+F.addEventListener("change",e=>{
+  const el=e.target;
+  if(el.type==="radio"){A[el.name]=el.value}
+  else if(el.type==="checkbox"){
+    if(el.name==="q50"&&el.checked){F.querySelectorAll(`[name="q50"]`).forEach(x=>{if(x!==el&&(el.value==="Nenhum"||x.value==="Nenhum"))x.checked=false})}
+    A[el.name]=[...F.querySelectorAll(`[name="${el.name}"]:checked`)].map(x=>x.value)}
+  else if(el.type==="file"){
+    const q=ALLQ.find(x=>x.id===el.id),ok=q.acc.split(",");let bad=[];
+    FILES[q.id]=FILES[q.id]||[];
+    [...el.files].forEach(f=>{const x="."+f.name.split(".").pop().toLowerCase();if(!ok.includes(x))bad.push(f.name);else if(!FILES[q.id].some(g=>g.name===f.name&&g.size===f.size))FILES[q.id].push(f)});
+    el.value="";if(bad.length)alert("Formato não aceito: "+bad.join(", ")+"\nAceitos: "+q.acc.replaceAll(",",", "));
+  }else return;
+  refresh();save();
+});
+document.addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b)return;
+  if(b.dataset.rm){const[id,i]=b.dataset.rm.split(":");FILES[id].splice(+i,1);refresh()}
+  else if(b.dataset.go!=null)show(+b.dataset.go);
+  else if("next"in b.dataset){if(validate(cur))show(cur+1)}
+  else if("back"in b.dataset)show(cur-1);
+});
+$("#send").onclick=send;
+$("#dl").onclick=()=>{try{makePDF().save("briefing-identidade-visual.pdf")}catch(e){alert("Não foi possível gerar o PDF agora. Use Imprimir / salvar em PDF.")}};
+$("#pr").onclick=()=>{$("#pa").innerHTML="<h1>Briefing de identidade visual</h1>"+esc(done).split("\n").map(l=>`<p>${l||"&nbsp;"}</p>`).join("");window.print()};
+$("#nw").onclick=()=>{A={};FILES={};done=null;maxStep=0;ALLQ.forEach(q=>F.querySelectorAll(`[name="${q.id}"]`).forEach(el=>{el.type==="radio"||el.type==="checkbox"?el.checked=false:el.value=""}));show(0)};
+
+/* ====== ENVIO PARA O E-MAIL ====== */
+async function send(){
+  for(let i=0;i<STEPS.length;i++){if(!validate(i)){show(i);validate(i);return}}
+  const box=$("#sm"),btn=$("#send");box.innerHTML="";
+  const fileList=collect().flatMap(g=>g.items).filter(x=>x.q.type==="file").flatMap(x=>(FILES[x.q.id]||[]).map(f=>({q:x.q,f})));
+  const total=fileList.reduce((s,x)=>s+x.f.size,0);
+  if(total>LIMITE_ANEXOS_MB*1048576){box.innerHTML=`<div class="msg">Os anexos somam ${(total/1048576).toFixed(1)} MB e o limite é ${LIMITE_ANEXOS_MB} MB. Remova ou compacte alguns arquivos (.zip) e tente de novo. Suas respostas continuam salvas.</div>`;return}
+  if(EMAIL_DESTINO.startsWith("SEU-EMAIL")){box.innerHTML=`<div class="msg">Envio ainda não configurado: edite EMAIL_DESTINO no código da página.</div>`;return}
+  const fd=new FormData(),pad=n=>String(n).padStart(2,"0");
+  btn.disabled=true;btn.textContent="Enviando…";
+  const slug=(A.q01||"cliente").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-zA-Z0-9]+/g,"-").replace(/^-|-$/g,"").toLowerCase()||"cliente";
+  fd.append("_subject","Novo briefing de identidade visual: "+(A.q01||"cliente"));
+  fd.append("_template","table");fd.append("_captcha","false");
+  if(A.q04)fd.append("_replyto",A.q04);
+  fd.append("_honey","");
+  fd.append("Cliente",A.q01||"");fd.append("E-mail",A.q04||"");fd.append("WhatsApp",A.q05||"");
+  fd.append("Resumo","Respostas completas no PDF anexo.");
+  const nomes=[];
+  try{fd.append("briefing_pdf",new File([makePDF().output("blob")],"briefing-"+slug+".pdf",{type:"application/pdf"}))}
+  catch(e){fd.append("Aviso","Não foi possível gerar o PDF; respostas abaixo.");collect().forEach(g=>g.items.forEach(x=>{if(x.q.type!=="file")fd.append(`${pad(x.q.n)}. ${x.q.label}`,x.v||"(não respondido)")}))}
+  const usados={};
+  const fname=x=>{let n=`Pergunta-${pad(x.q.n)}_${x.f.name.replace(/[\\/:*?"<>|]/g,"_")}`;usados[n]=(usados[n]||0)+1;if(usados[n]>1)n=`Pergunta-${pad(x.q.n)}_${usados[n]}_${x.f.name.replace(/[\\/:*?"<>|]/g,"_")}`;nomes.push(n);return n};
+  if(fileList.length){
+    if(window.JSZip){
+      const z=new JSZip();fileList.forEach(x=>z.file(fname(x),x.f));
+      const blob=await z.generateAsync({type:"blob",compression:"STORE"});
+      fd.append("imagens_zip",new File([blob],"imagens-"+slug+".zip",{type:"application/zip"}));
+    }else fileList.forEach((x,i)=>{const n=fname(x);fd.append("anexo_"+(i+1),new File([x.f],n,{type:x.f.type}))});
+  }
+  fd.append("Arquivos enviados",nomes.join("; ")||"(nenhum)");
+  fd.append("Enviado em",new Date().toLocaleString("pt-BR"));
+  const fr=document.createElement("iframe");fr.name="envio_frame";fr.style.display="none";document.body.appendChild(fr);
+  const form=document.createElement("form");form.method="POST";form.enctype="multipart/form-data";form.style.display="none";form.target="envio_frame";
+  form.action="https://formsubmit.co/"+encodeURIComponent(EMAIL_DESTINO);
+  for(const [k,v] of fd.entries()){
+    const i=document.createElement("input");i.name=k;
+    if(v instanceof File){i.type="file";const dt=new DataTransfer();dt.items.add(v);i.files=dt.files}
+    else{i.type="hidden";i.value=v}
+    form.appendChild(i);
+  }
+  document.body.appendChild(form);
+  const fim=ok=>{clearTimeout(tm);fr.onload=null;form.remove();fr.remove();
+    if(ok){done=asText();try{localStorage.removeItem(STORE)}catch(e){}
+      F.querySelectorAll(".panel").forEach(p=>p.hidden=p.dataset.s!=="done");
+      $("#rail").innerHTML="";$("#top").innerHTML="";window.scrollTo({top:0})}
+    else box.innerHTML=`<div class="msg">Não foi possível confirmar o envio. Suas respostas continuam salvas nesta página: confira a conexão e tente novamente.</div>`;
+    btn.disabled=false;btn.textContent="Enviar briefing"};
+  const tm=setTimeout(()=>fim(false),120000);
+  form.submit();
+  fr.onload=()=>fim(true);
+  return;
+  btn.disabled=false;btn.textContent="Enviar briefing";
+}
+
+if(/[?&]enviado=1/.test(location.search)){
+  doneMode=true;done=asText();try{localStorage.removeItem(STORE)}catch(e){}
+  history.replaceState(null,"",location.pathname);
+  F.querySelectorAll(".panel").forEach(p=>p.hidden=p.dataset.s!=="done");
+}else show(Math.min(cur,STEPS.length));
+</script>
+</body>
+</html>
