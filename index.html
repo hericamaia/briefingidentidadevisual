@@ -86,12 +86,11 @@ nav{display:none}
 
 <script>
 /* ====== CONFIGURAÇÃO ======
-   1) Troque pelo SEU e-mail. Na primeira vez que alguém enviar, o FormSubmit manda um e-mail
-      de ativação para este endereço: clique no link e pronto.
-   2) A página precisa estar hospedada (não funciona abrindo o arquivo direto no computador). */
-const EMAIL_DESTINO = "hericamaiade.araujo@gmail.com";
-const LIMITE_ANEXOS_MB = 20;
-const STORE = "briefing_identidade_v1";
+   1) Publique o arquivo Code.gs no Google Apps Script (o e-mail de destino fica lá).
+   2) Cole abaixo o endereço do app da Web, que termina em /exec. */
+const URL_SCRIPT = "https://script.google.com/macros/s/AKfycbxnXp1Ev-0xTpKjuRvZKx-mqEeqwFMLOyGGjI3Hz_SCQ3Tcnr8dJOdyZ8blSUrrEwbp/exec";
+const LIMITE_ANEXOS_MB = 15;
+const STORE = "briefing_editorial_v1";
 
 /* ====== PERGUNTAS ====== */
 const has=(v,x)=>Array.isArray(v)&&v.includes(x);
@@ -100,7 +99,7 @@ const notNone=a=>(a.q50||[]).length>0&&!has(a.q50,"Nenhum");
 const Q=(n,label,type,o={})=>({id:"q"+String(n).padStart(2,"0"),n,label,type,...o});
 const STEPS=[
 {t:"Vamos começar pelo básico",i:"Quem está por trás da marca e que tipo de trabalho você procura? Essas informações ajudam a organizar o atendimento e a dimensionar o projeto.",secs:[
- {t:"Seus dados e contato",d:"Estas respostas ajudam a compreender o escopo. Tudo será enviado automaticamente ao final.",qs:[
+ {t:"Seus dados e contato",d:"Estas respostas ajudam a compreender o escopo.",qs:[
   Q(1,"Nome completo","text",{r:1,p:"Como prefere ser chamado(a)?"}),
   Q(2,"Nome da empresa","text",{p:"Opcional"}),
   Q(3,"Cargo / função","text",{s:a=>!!(a.q02&&a.q02.trim())}),
